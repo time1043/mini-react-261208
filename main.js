@@ -2,7 +2,16 @@ const vnode = {
   type: 'div',
   props: {
     id: 'app',
-    children: 'hi', // text
+    children: [
+      {
+        type: 'nav',
+        props: { id: 'navbar', children: 'oswin' },
+      },
+      {
+        type: 'main',
+        props: { children: 'hi' },
+      },
+    ],
   },
 }
 
@@ -17,8 +26,12 @@ function render(vnode, container) {
     })
   // handle children
   const { children } = vnode.props
-  const textNode = document.createTextNode(children)
-  dom.append(textNode)
+  if (Array.isArray(children)) {
+    children.forEach((child) => render(child, dom)) // recursion
+  } else {
+    const textNode = document.createTextNode(children)
+    dom.append(textNode) // exit
+  }
 
   container.append(dom)
 }
