@@ -9,14 +9,27 @@ const vnode = {
       },
       {
         type: 'main',
-        props: { children: 'hi' },
+        props: {
+          children: [
+            {
+              type: 'TEXT_ELEMENT',
+              props: {
+                nodeValue: 'hi',
+                children: [],
+              },
+            },
+          ],
+        },
       },
     ],
   },
 }
 
 function render(vnode, container) {
-  const dom = document.createElement(vnode.type)
+  const dom =
+    vnode.type !== 'TEXT_ELEMENT'
+      ? document.createElement(vnode.type)
+      : document.createTextNode(vnode.props.nodeValue)
 
   // handle props
   const props = vnode.props ?? {}
