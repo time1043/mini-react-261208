@@ -19,16 +19,17 @@ function render(vnode, container) {
   const dom = document.createElement(vnode.type)
 
   // handle props
-  Object.keys(vnode.props)
+  const props = vnode.props ?? {}
+  Object.keys(props)
     .filter((key) => key !== 'children')
     .forEach((key) => {
-      dom[key] = vnode.props[key]
+      dom[key] = props[key]
     })
   // handle children
-  const { children } = vnode.props
+  const { children } = props
   if (Array.isArray(children)) {
     children.forEach((child) => render(child, dom)) // recursion
-  } else {
+  } else if (typeof children === 'string') {
     const textNode = document.createTextNode(children)
     dom.append(textNode) // exit
   }
