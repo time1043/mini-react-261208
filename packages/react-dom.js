@@ -1,4 +1,4 @@
-function render(vnode, container) {
+function mount(vnode, container) {
   const dom =
     vnode.type !== 'TEXT_ELEMENT'
       ? document.createElement(vnode.type)
@@ -14,7 +14,7 @@ function render(vnode, container) {
   // handle children
   const { children } = props
   if (Array.isArray(children)) {
-    children.forEach((child) => render(child, dom)) // recursion
+    children.forEach((child) => mount(child, dom)) // recursion
   } else if (typeof children === 'string') {
     const textNode = document.createTextNode(children)
     dom.append(textNode) // exit
@@ -31,9 +31,9 @@ function createRoot(container) {
   }
 }
 
-function updateRender(vnode, container) {
+function render(vnode, container) {
   container.replaceChildren() // clear all
-  render(vnode, container) // render
+  mount(vnode, container) // render
 }
 
-export { createRoot, updateRender }
+export { createRoot, render }
