@@ -31,4 +31,9 @@ function createRoot(container) {
   }
 }
 
-export { createRoot }
+function updateRender(vnode, container) {
+  container.replaceChildren() // clear all
+  render(vnode, container) // render
+}
+
+export { createRoot, updateRender }
