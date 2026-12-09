@@ -1,6 +1,6 @@
 function mount(vnode, container) {
   if (typeof vnode.type === 'function') {
-    const f = vnode.type()
+    const f = vnode.type(vnode.props)
     mount(f, container)
     return
   }
