@@ -1,5 +1,4 @@
-import { createElement } from './packages/react'
-import { createRoot } from './packages/react-dom'
+import { createElement } from '../packages/react'
 
 const App = createElement(
   'div',
@@ -12,5 +11,4 @@ const App = createElement(
   createElement('main', {}, 'hi'),
 )
 
-const root = document.getElementById('root')
-createRoot(root).render(App)
+export default App
