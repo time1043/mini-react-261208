@@ -8,6 +8,4 @@ function Counter({ count }) {
   )
 }
 
-const CounterF = createElement(Counter, { count: 2 })
-
-export default Counter = CounterF
+export default Counter

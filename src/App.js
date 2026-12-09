@@ -1,4 +1,7 @@
 import { createElement } from '@mini-react/react'
+import Counter from './Counter'
+
+const CounterF = createElement(Counter, { count: 3 })
 
 function App() {
   return createElement(
@@ -10,9 +13,8 @@ function App() {
       'oswin',
     ),
     createElement('main', {}, 'hi'),
+    CounterF,
   )
 }
 
-const AppF = createElement(App, {})
-
-export default App = AppF
+export default App
