@@ -1,29 +1,18 @@
-const vnode = {
-  type: 'div',
-  props: {
-    id: 'app',
-    children: [
-      {
-        type: 'nav',
-        props: { id: 'navbar', children: 'oswin' },
-      },
-      {
-        type: 'main',
-        props: {
-          children: [
-            {
-              type: 'TEXT_ELEMENT',
-              props: {
-                nodeValue: 'hi',
-                children: [],
-              },
-            },
-          ],
-        },
-      },
-    ],
-  },
+function createElement(type, props, ...children) {
+  return {
+    type,
+    props: {
+      ...props,
+      children,
+    },
+  }
 }
+
+const App = createElement(
+  'div',
+  { id: 'app' },
+  createElement('nav', { id: 'navbar' }),
+)
 
 function render(vnode, container) {
   const dom =
@@ -51,4 +40,4 @@ function render(vnode, container) {
 }
 
 const root = document.getElementById('root')
-render(vnode, root)
+render(App, root)
