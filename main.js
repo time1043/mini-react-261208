@@ -23,7 +23,11 @@ function createTextElement(text) {
 const App = createElement(
   'div',
   { id: 'app' },
-  createElement('nav', { id: 'navbar' }, 'oswin'),
+  createElement(
+    'nav',
+    { id: 'navbar', style: 'background-color: grey; color: purple' },
+    'oswin',
+  ),
   createElement('main', {}, 'hi'),
 )
 
