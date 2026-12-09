@@ -1,4 +1,4 @@
-import { createElement } from '../packages/react'
+import { createElement } from '@mini-react/react'
 
 const App = createElement(
   'div',
