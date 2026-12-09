@@ -1,4 +1,10 @@
 function mount(vnode, container) {
+  if (typeof vnode.type === 'function') {
+    const f = vnode.type()
+    mount(f, container)
+    return
+  }
+
   const dom =
     vnode.type !== 'TEXT_ELEMENT'
       ? document.createElement(vnode.type)
