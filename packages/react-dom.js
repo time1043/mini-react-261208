@@ -15,6 +15,11 @@ function mount(vnode, container) {
   Object.keys(props)
     .filter((key) => key !== 'children')
     .forEach((key) => {
+      if (key.startsWith('on') && typeof props[key] === 'function') {
+        dom.addEventListener(key.slice(2).toLowerCase(), props[key])
+        return
+      }
+
       dom[key] = props[key]
     })
   // handle children
